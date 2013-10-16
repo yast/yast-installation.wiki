@@ -1,0 +1,4 @@
+- [[SLE12 Installer Workflow|New Installer: SLE12 Installer Workflow]]
+- [[Supported Scenarios|New Installer: Supported Scenarios]]
+- [[Use Cases|New Installer: Use Cases]]
+- [[User Stories|New Installer: User Stories]]
