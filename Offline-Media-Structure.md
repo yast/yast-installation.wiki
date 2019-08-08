@@ -1,4 +1,4 @@
-# :warning: [WIP] The Expected Structure of the Offline Medium
+## The Expected Structure of the Offline Medium
 
 Here is a short summary of the YaST expectation for the so called "offline installation medium".
 
