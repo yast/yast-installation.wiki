@@ -70,12 +70,12 @@ when :offline
 when :standard
   # code for the standard medium
 else
-  # just in case there is a new media type
+  # just in case there is a new media type added in the future
   log.error "Unknown installation medium type: #{Y2Packager::MediumType.type}"
 end
 ```
 
-*Note: the media type detection does not make sense an installed system,
+*Note: the media type detection does not make sense in an installed system,
 if the code can be possibly executed outside the installation workflow then
 add the `Stage.initial` condition:*
 
@@ -87,13 +87,13 @@ end
 
 ### The Installation Workflow
 
-The `control.xml` file which drives the installation process is the same for both online and offline media. But in some cases we need to change the order of the installer steps, run additional steps or skip some steps depending on the installation medium type. E.g. run registration on the online medium, but skip it on the offline medium.
+The `control.xml` file which drives the installation process is the same for both online and offline media. But in some cases we need to change the order of the installer steps, run additional steps or skip some steps depending on the installation medium type. E.g. run the registration on the online medium, but skip it on the offline medium.
 
 There is no generic support in the `WorkflowManager` module, each module needs to be specifically adapted.
 
 #### Examples
 
-Snippet from the `control.xml` file:
+A snippet from the `control.xml` file:
 
 ```xml
 <module>
@@ -106,9 +106,9 @@ Snippet from the `control.xml` file:
 </module>
 ```
 
-The `only` tag can contain multiple values separated by commas, e.g. `<only>online,offline</only>`. Alternatively you can use `<skip>` tag which has the opposite meaning, the step is skipped on the matching medium, e.g. `<skip>online</skip>`.
+The `only` tag can contain multiple values separated by commas, e.g. `<only>online,offline</only>`. Alternatively you can use `<skip>` tag which has the opposite meaning, the step is skipped on the matching medium, e.g. `<skip>online</skip>` will skip the client on the online medium, it will run on the other media.
 
-Snippet from the respective YaST client:
+A snippet from the respective YaST client:
 
 ```ruby
 # inst_scc.rb client code
