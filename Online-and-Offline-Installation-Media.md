@@ -98,8 +98,8 @@ Snippet from the respective YaST client:
 # inst_scc.rb client code
 require "y2packager/medium_type"
 
-# this checks whether the current installation medium type and
-# the "only" argument value match
+# this evaluates the current installation medium type and the "only" and "skip"
+# arguments and returns `true` if the step should be skipped
 if Y2Packager::MediumType.skip_step?
   log.info "Skipping the client on the #{Y2Packager::MediumType.type} medium"
   return :auto
