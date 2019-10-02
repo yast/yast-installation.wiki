@@ -40,7 +40,7 @@ The EULA for the selected base product is read from the `<product>-release` RPM 
 
 #### The Specific Offline Media Features
 
-The base products on the offline medium are stored in separate repositories (subdirectories). That means we can add the respective repository only after the use selects a base product to install. The other base product repositories must not be added to the system because the product packages would cause conflicts.
+The base products on the offline medium are stored in separate repositories (subdirectories). That means we can add the respective repository only after the user selects a base product to install. The other base product repositories must not be added to the system because the product packages would cause conflicts.
 
 The base product repositories contain only the base product data (the `<product>-release` and `release-notes-<product>` RPM packages), the other packages needed for system installation are included in the modules. That means we should offer the available addons automatically to the users.
 
