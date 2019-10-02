@@ -1,4 +1,4 @@
-# :warning: [WIP] :dvd: The Online and Offline Installation Media
+## :cd: The Online and Offline Installation Media :cd:
 
 The SUSE Linux systems are distributed as ISO images, there are basically these media types:
 
