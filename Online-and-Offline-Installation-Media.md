@@ -1,10 +1,10 @@
-# :warning: [WIP] The Online and Offline Installation Media
+# :warning: [WIP] :dvd: The Online and Offline Installation Media
 
 The SUSE Linux systems are distributed as ISO images, there are basically these media types:
 
-- **standard** - the medium contains one big repository with all packages (the old SLE media or the current openSUSE media)
-- **online** - the medium does not contain any repository at all, the repositories are added from a registration server after registering a base product
-- **offline** - the medium contains several repositories with base products and several addons, each repository is in a separate subdirectory
+- **Standard** - the medium contains one big repository with all packages (the old SLE media or the current openSUSE media)
+- **Online** - the medium does not contain any repository at all, the repositories are added from a registration server after registering a base product
+- **Offline** - the medium contains several repositories with base products and several addons, each repository is in a separate subdirectory
 
 ## Details
 
@@ -12,7 +12,7 @@ The SUSE Linux systems are distributed as ISO images, there are basically these 
 
 The online medium is very small and contains only the files needed for booting the system (kernel + initrd) and starting the installer (the inst-sys images with the YaST installer and needed tools).
 
-#### The Base Products
+#### The Base Products on the Online Medium
 
 Usually the available base products are read from the repository on the installation medium. But as the online medium does not contain any repository we have to use another source.
 
@@ -30,7 +30,7 @@ The system must be first registered to have access to some repositories and pack
 
 The offline medium contains the installation system (the very same as the online medium) and several repositories with base products and addons.
 
-#### The Base Products
+#### The Base Products on the Offline Medium
 
 To find the base products on the medium we need to scan all repositories (subdirectories) and find which products are there. The medium can contain more than twenty repositories, it turned out that using libzypp for this is very slow. Therefore
 we use libsolv directly for parsing and evaluating the metadata in the repositories.
@@ -39,6 +39,9 @@ we use libsolv directly for parsing and evaluating the metadata in the repositor
 
 #### The Specific Offline Media Features
 
+The base products on the offline medium are stored in separate repositories (subdirectories). That means we can add the respective repository only after the use selects a base product to install. The other base product repositories must not be added to the system because the product packages would cause conflicts.
+
+The base product repositories contain only the base product data (the *-release RPM packages), the other packages needed for system installation are included in the modules. That means we need to offer the available addons automatically to the users.
 
 ## The Code
 
@@ -93,9 +96,9 @@ Snippet from the `control.xml` file:
 
 ```xml
 <module>
-    <!-- only on the Online installation medium -->
     <label>Registration</label>
     <name>scc</name>
+    <!-- only on the Online installation medium -->
     <arguments>
         <only>online</only>
     </arguments>
@@ -120,17 +123,21 @@ end
 
 ## The Implementation Details
 
+Links to the online/offline media related classes and methods:
+
 - Detecting the medium type
-  - [Y2Packager::MediumType.online?]()
-  - [Y2Packager::MediumType.type]()
+  - [Y2Packager::MediumType.online?](https://github.com/yast/yast-packager/blob/4e24c8d6462cfed5c62f756012323b62f6bb4080/src/lib/y2packager/medium_type.rb#L40)
+  - [Y2Packager::MediumType.type](https://github.com/yast/yast-packager/blob/4e24c8d6462cfed5c62f756012323b62f6bb4080/src/lib/y2packager/medium_type.rb#L32)
 - Parsing the repository metadata to find the (base) products
-  - []() - downloading the metadata
-  - []() - parsing the metadata
-  - []() - evaluating the products
+  - [Y2Packager::ProductLocation.scan](https://github.com/yast/yast-packager/blob/4e24c8d6462cfed5c62f756012323b62f6bb4080/src/lib/y2packager/product_location.rb#L53-L81) - the high level scanner
+  - [Y2Packager::RepomdDownloader](https://github.com/yast/yast-packager/blob/4e24c8d6462cfed5c62f756012323b62f6bb4080/src/lib/y2packager/repomd_downloader.rb) - downloading the metadata
+  - [Y2Packager::SolvablePool](https://github.com/yast/yast-packager/blob/4e24c8d6462cfed5c62f756012323b62f6bb4080/src/lib/y2packager/solvable_pool.rb) - loading and parsing the metadata
+  - [Y2Packager::ProductFinder](https://github.com/yast/yast-packager/blob/4e24c8d6462cfed5c62f756012323b62f6bb4080/src/lib/y2packager/product_finder.rb) - evaluating the products
   - Note: When scanning the repositories we skip the GPG signature checks to make it faster, but the selected product repositories are later added via libzypp with full checks so there is no security issue.
 - Reading the products from `control.xml`
+  - [Y2Packager::ProductControlProduct](https://github.com/yast/yast-yast2/blob/695443472ec53068a85c24c4d7d7d46955d17662/library/packages/src/lib/y2packager/product_control_product.rb)
 - Adapting the installation workflow
-  - [Y2Packager::MediumType.skip_step?]()
+  - [Y2Packager::MediumType.skip_step?](https://github.com/yast/yast-packager/blob/4e24c8d6462cfed5c62f756012323b62f6bb4080/src/lib/y2packager/medium_type.rb#L66)
 
 ### The Pull Requests
 
