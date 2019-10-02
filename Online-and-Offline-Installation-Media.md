@@ -10,7 +10,7 @@ The SUSE Linux systems are distributed as ISO images, there are basically these 
 
 ### The Online Medium
 
-The online medium is very small and contains only the files needed for booting the system (kernel + initrd) and starting the installer (the inst-sys images).
+The online medium is very small and contains only the files needed for booting the system (kernel + initrd) and starting the installer (the inst-sys images with the YaST installer and needed tools).
 
 #### The Base Products
 
@@ -18,11 +18,17 @@ Usually the available base products are read from the repository on the installa
 
 Currently the available base products are hard-coded in the `control.xml`, that is not optimal as it does not allow to change the products easily and we need to keep the products (and their versions) in sync with the SCC manually. In the future the base products should be read directly from the registration server, that will keep the products in sync and even allow to change the set of products after the release.
 
+#### The EULA
+
+The EULA (the product license) is read from the tarball archive from the media root. The expected tarball name is `license-<product>.tar.gz`.
+
 #### The Main Differences
 
 The system must be first registered to have access to some repositories and packages. This is quite unusual as normally YaST have access to the packages very early in the installation process. The required some changes in the code and postponing some steps which require an installation repository.
 
 ### The Offline Medium
+
+#### The Main Differences
 
 ## The Code
 
@@ -55,3 +61,26 @@ end
 ### The Installation Workflow
 
 ## Implementation Details
+
+:information_source: *For you reference here is the list of the pull requests which implemented the basic support for the online and offline media. The list might not be complete, there might be some more pull requests with later fixes or enhancements.*
+
+### The Online Medium
+
+- Medium type detection: https://github.com/yast/yast-packager/pull/472
+- Tarball license support: https://github.com/yast/yast-yast2/pull/958 (https://github.com/yast/yast-yast2/pull/961)
+- Reading products from the `control.xml` file: https://github.com/yast/yast-yast2/pull/962, https://github.com/yast/yast-yast2/pull/963
+- Adjusted repository initialization, product license: https://github.com/yast/yast-packager/pull/474
+- Adapted the registration step: https://github.com/yast/yast-registration/pull/444
+- Updated product selection in the welcome screen: https://github.com/yast/yast-installation/pull/815
+- Updated `control.xml` schema to allow specifying the base products: https://github.com/yast/yast-installation-control/pull/90, https://github.com/yast/yast-installation-control/pull/91
+- Added the base products, updated the workflow: https://github.com/yast/skelcd-control-leanos/pull/40
+
+### The Offline Medium
+
+- Skip the registration step on the offline medium (on online as well): https://github.com/yast/skelcd-control-SLES/pull/126
+- Fixed repository initialization: https://github.com/yast/skelcd-control-leanos/pull/42
+- Fixed product selector and license confirmation: https://github.com/yast/yast-packager/pull/475
+- Automatically offer the addons from the medium: https://github.com/yast/yast-add-on/pull/86
+- Make products compatible: https://github.com/yast/yast-packager/pull/476
+- Adapt the installer for the offline medium: https://github.com/yast/yast-installation/pull/819
+- Do not add the empty repo from the root: https://github.com/yast/yast-packager/pull/477
