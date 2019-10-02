@@ -73,16 +73,37 @@ end
 
 In some cases we need to change the order of the installer steps, run additional steps or skip some steps depending on the installation medium type. E.g. run registration on the online medium, but skip it on the offline medium.
 
+There is no generic support in the `WorkflowManager` module, each module needs to be specifically adapted.
+
+#### Examples
+
 Snippet from the `control.xml` file:
 
 ```xml
-
+<module>
+    <!-- only on the Online installation medium -->
+    <label>Registration</label>
+    <name>scc</name>
+    <arguments>
+        <only>online</only>
+    </arguments>
+</module>
 ```
+
+The `only` tag can contain multiple values separated by commas, e.g. `<only>online,offline</only>`. Alternatively you can use `<skip>` tag which has the opposite meaning, the step is skipped on the matching medium, e.g. `<skip>online</skip>`.
 
 Snippet from the respective YaST client:
 
 ```ruby
-# client code
+# inst_scc.rb client code
+require "y2packager/medium_type"
+
+# this checks whether the current installation medium type and
+# the "only" argument value match
+if Y2Packager::MediumType.skip_step?
+  log.info "Skipping the client on the #{Y2Packager::MediumType.type} medium"
+  return :auto
+end
 ```
 
 ## Implementation Details
