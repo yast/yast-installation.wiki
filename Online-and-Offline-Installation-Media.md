@@ -1,10 +1,10 @@
-# :warning: [WIP]
+# :warning: [WIP] The Online and Offline Installation Media
 
 The SUSE Linux systems are distributed as ISO images, there are basically these media types:
 
-- **standard** - the medium contains one big repository with all packages
-- **online** - the medium does not contain any repository, the repositories are added from the registration server after registering a base product
-- **offline** - the medium contains several repositories with base products and addons, each repository is in a separate subdirectory
+- **standard** - the medium contains one big repository with all packages (the old SLE media or the current openSUSE media)
+- **online** - the medium does not contain any repository at all, the repositories are added from a registration server after registering a base product
+- **offline** - the medium contains several repositories with base products and several addons, each repository is in a separate subdirectory
 
 ## Details
 
@@ -18,11 +18,11 @@ Usually the available base products are read from the repository on the installa
 
 Currently the available base products are hard-coded in the `control.xml`, that is not optimal as it does not allow to change the products easily and we need to keep the products (and their versions) in sync with the SCC manually. In the future the base products should be read directly from the registration server, that will keep the products in sync and even allow to change the set of products after the release.
 
-#### The EULA
+#### The Online Media EULA
 
 The EULA (the product license) is read from the tarball archive from the media root. The expected tarball name is `license-<product>.tar.gz`.
 
-#### The Main Differences
+#### The Specific Online Media Features
 
 The system must be first registered to have access to some repositories and packages. This is quite unusual as normally YaST have access to the packages very early in the installation process. That required some changes in the code and postponing several steps which require an installation repository.
 
@@ -30,11 +30,19 @@ The system must be first registered to have access to some repositories and pack
 
 The offline medium contains the installation system (the very same as the online medium) and several repositories with base products and addons.
 
-#### The Main Differences
+#### The Base Products
 
+To find the base products on the medium we need to scan all repositories (subdirectories) and find which products are there. The medium can contain more than twenty repositories, it turned out that using libzypp for this is very slow. Therefore
+we use libsolv directly for parsing and evaluating the metadata in the repositories.
+
+#### The Offline Media EULA
+
+#### The Specific Offline Media Features
 
 
 ## The Code
+
+Here are some common code snippets and examples related to the online and offline installation media.
 
 ### Checking the Type of the Medium
 
@@ -58,12 +66,12 @@ when :offline
 when :standard
   # code for the standard medium
 else
-  # just in case we add a new 
+  # just in case there is a new media type
   log.error "Unknown installation medium type: #{Y2Packager::MediumType.type}"
 end
 ```
 
-*Note: the media type detection does not work properly in an installed system,
+*Note: the media type detection does not make sense an installed system,
 if the code can be possibly executed outside the installation workflow then
 add the `Stage.initial` condition:*
 
@@ -103,18 +111,33 @@ Snippet from the respective YaST client:
 require "y2packager/medium_type"
 
 # this evaluates the current installation medium type and the "only" and "skip"
-# arguments and returns `true` if the step should be skipped
+# arguments and returns `true` if the current step should be skipped
 if Y2Packager::MediumType.skip_step?
   log.info "Skipping the client on the #{Y2Packager::MediumType.type} medium"
   return :auto
 end
 ```
 
-## Implementation Details
+## The Implementation Details
+
+- Detecting the medium type
+  - [Y2Packager::MediumType.online?]()
+  - [Y2Packager::MediumType.type]()
+- Parsing the repository metadata to find the (base) products
+  - []() - downloading the metadata
+  - []() - parsing the metadata
+  - []() - evaluating the products
+  - Note: When scanning the repositories we skip the GPG signature checks to make it faster, but the selected product repositories are later added via libzypp with full checks so there is no security issue.
+- Reading the products from `control.xml`
+- Adapting the installation workflow
+  - [Y2Packager::MediumType.skip_step?]()
+
+### The Pull Requests
 
 :information_source: *For you reference here is the list of the pull requests which implemented the basic support for the online and offline media. The list might not be complete, there might be some more pull requests with later fixes or enhancements.*
 
-### The Online Medium
+
+#### The Online Medium Pull Requests
 
 - Medium type detection: https://github.com/yast/yast-packager/pull/472
 - Tarball license support: https://github.com/yast/yast-yast2/pull/958 (https://github.com/yast/yast-yast2/pull/961)
@@ -125,7 +148,7 @@ end
 - Updated `control.xml` schema to allow specifying the base products: https://github.com/yast/yast-installation-control/pull/90, https://github.com/yast/yast-installation-control/pull/91
 - Added the base products, updated the workflow: https://github.com/yast/skelcd-control-leanos/pull/40
 
-### The Offline Medium
+#### The Offline Medium Pull Requests
 
 - Skip the registration step on the offline medium (on online as well): https://github.com/yast/skelcd-control-SLES/pull/126
 - Fixed repository initialization: https://github.com/yast/skelcd-control-leanos/pull/42
