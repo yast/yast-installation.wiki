@@ -36,7 +36,7 @@ To find the base products on the medium we need to scan all repositories (subdir
 
 #### The Offline Media EULA
 
-The EULA for the selected base product is read from the *-release RPM package from the product repository after adding it. (The license is stored in the `/usr/share/licenses/product/<product>` directory in the RPM, it is also available in the installed system.)
+The EULA for the selected base product is read from the `<product>-release` RPM package from the product repository after adding it. (The license is stored in the `/usr/share/licenses/product/<product>` directory in the RPM, it is also available in the installed system.)
 
 #### The Specific Offline Media Features
 
