@@ -10,7 +10,7 @@ The SUSE Linux systems are distributed as ISO images, there are basically these 
 
 ### The Online Medium
 
-The online medium is very small and contains only the files needed for booting the system (kernel + initrd) and starting the installer (the inst-sys images with the YaST installer and needed tools).
+The online medium is very small and contains only the files needed for booting the system (kernel + initrd) and starting the installer (the inst-sys images with the YaST installer and needed tools). There are no RPMs to install.
 
 #### The Base Products on the Online Medium
 
@@ -28,22 +28,21 @@ The system must be first registered to have access to some repositories and pack
 
 ### The Offline Medium
 
-The offline medium contains the installation system (the very same as the online medium) and several repositories with base products and addons.
+The offline medium contains the installation system (the very same as the online medium) and several repositories with base products and addons in separate subdirectories.
 
 #### The Base Products on the Offline Medium
 
-To find the base products on the medium we need to scan all repositories (subdirectories) and find which products are there. The medium can contain more than twenty repositories, it turned out that using libzypp for this is very slow. Therefore
-we use libsolv directly for parsing and evaluating the metadata in the repositories.
+To find the base products on the medium we need to scan all repositories (subdirectories) and find which products are there. The medium can contain more than twenty repositories, it turned out that using libzypp for this is very slow. Therefore we use libsolv directly for parsing and evaluating the metadata in the repositories.
 
 #### The Offline Media EULA
 
-The EULA for the selected base product is read from the *-release RPM package from the product repository. (The license is stored in the `/usr/share/licenses/product/<product>` directory in the RPM.)
+The EULA for the selected base product is read from the *-release RPM package from the product repository after adding it. (The license is stored in the `/usr/share/licenses/product/<product>` directory in the RPM, it is also available in the installed system.)
 
 #### The Specific Offline Media Features
 
 The base products on the offline medium are stored in separate repositories (subdirectories). That means we can add the respective repository only after the use selects a base product to install. The other base product repositories must not be added to the system because the product packages would cause conflicts.
 
-The base product repositories contain only the base product data (the *-release RPM packages), the other packages needed for system installation are included in the modules. That means we need to offer the available addons automatically to the users.
+The base product repositories contain only the base product data (the `<product>-release` and `release-notes-<product>` RPM packages), the other packages needed for system installation are included in the modules. That means we should offer the available addons automatically to the users.
 
 ## The Code
 
