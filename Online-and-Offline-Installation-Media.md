@@ -24,11 +24,15 @@ The EULA (the product license) is read from the tarball archive from the media r
 
 #### The Main Differences
 
-The system must be first registered to have access to some repositories and packages. This is quite unusual as normally YaST have access to the packages very early in the installation process. The required some changes in the code and postponing some steps which require an installation repository.
+The system must be first registered to have access to some repositories and packages. This is quite unusual as normally YaST have access to the packages very early in the installation process. That required some changes in the code and postponing several steps which require an installation repository.
 
 ### The Offline Medium
 
+The offline medium contains the installation system (the same as the online medium)
+
 #### The Main Differences
+
+
 
 ## The Code
 
@@ -71,7 +75,7 @@ end
 
 ### The Installation Workflow
 
-In some cases we need to change the order of the installer steps, run additional steps or skip some steps depending on the installation medium type. E.g. run registration on the online medium, but skip it on the offline medium.
+The `control.xml` file which drives the installation process is the same for both online and offline media. But in some cases we need to change the order of the installer steps, run additional steps or skip some steps depending on the installation medium type. E.g. run registration on the online medium, but skip it on the offline medium.
 
 There is no generic support in the `WorkflowManager` module, each module needs to be specifically adapted.
 
