@@ -28,7 +28,7 @@ The system must be first registered to have access to some repositories and pack
 
 ### The Offline Medium
 
-The offline medium contains the installation system (the same as the online medium)
+The offline medium contains the installation system (the very same as the online medium) and several repositories with base products and addons.
 
 #### The Main Differences
 
@@ -63,9 +63,9 @@ else
 end
 ```
 
-Note: the media type detection does not work properly in an installed system,
+*Note: the media type detection does not work properly in an installed system,
 if the code can be possibly executed outside the installation workflow then
-add the `Stage.initial` condition:
+add the `Stage.initial` condition:*
 
 ```ruby
 if Stage.initial && Y2Packager::MediumType.online?
