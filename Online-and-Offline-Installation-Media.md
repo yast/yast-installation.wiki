@@ -16,11 +16,11 @@ The online medium is very small and contains only the files needed for booting t
 
 Usually the available base products are read from the repository on the installation medium. But as the online medium does not contain any repository we have to use another source.
 
-Currently the available base products are hard-coded in the `control.xml`, that is not optimal as it does not allow to change the products easily and we need to keep the products (and their versions) in sync with the SCC manually. In the future the base products should be read directly from the registration server, that will keep the products in sync and even allow to change the set of products after the release.
+Currently the available base products are hard-coded in the [`control.xml`](https://github.com/yast/skelcd-control-leanos/blob/f4187e68b7662b3dece92c7c370a3c3b25c2b70f/control/control.leanos.xml#L130), that is not optimal as it does not allow to change the products easily and we need to keep the products (and their versions) in sync with the SCC manually. In the future the base products should be read directly from the registration server, that will keep the products in sync and even allow to change the set of products after the release.
 
 #### The Online Media EULA
 
-The EULA (the product license) is read from the tarball archive from the media root. The expected tarball name is `license-<product>.tar.gz`.
+The EULA (the product license) is read from a tarball archive from the media root. The expected tarball name is `license-<product>.tar.gz`.
 
 #### The Specific Online Media Features
 
@@ -36,6 +36,8 @@ To find the base products on the medium we need to scan all repositories (subdir
 we use libsolv directly for parsing and evaluating the metadata in the repositories.
 
 #### The Offline Media EULA
+
+The EULA for the selected base product is read from the *-release RPM package from the product repository. (The license is stored in the `/usr/share/licenses/product/<product>` directory in the RPM.)
 
 #### The Specific Offline Media Features
 
@@ -136,6 +138,7 @@ Links to the online/offline media related classes and methods:
   - Note: When scanning the repositories we skip the GPG signature checks to make it faster, but the selected product repositories are later added via libzypp with full checks so there is no security issue.
 - Reading the products from `control.xml`
   - [Y2Packager::ProductControlProduct](https://github.com/yast/yast-yast2/blob/695443472ec53068a85c24c4d7d7d46955d17662/library/packages/src/lib/y2packager/product_control_product.rb)
+  - The [online product definitions](https://github.com/yast/skelcd-control-leanos/blob/f4187e68b7662b3dece92c7c370a3c3b25c2b70f/control/control.leanos.xml#L130)
 - Adapting the installation workflow
   - [Y2Packager::MediumType.skip_step?](https://github.com/yast/yast-packager/blob/4e24c8d6462cfed5c62f756012323b62f6bb4080/src/lib/y2packager/medium_type.rb#L66)
 
