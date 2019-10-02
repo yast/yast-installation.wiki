@@ -14,7 +14,7 @@ The online medium is very small and contains only the files needed for booting t
 
 #### The Base Products on the Online Medium
 
-Usually the available base products are read from the repository on the installation medium. But as the online medium does not contain any repository we have to use another source.
+Usually the available base products are read from some package repository on the installation medium. But as the online medium does not contain any repository we have to use another source.
 
 Currently the available base products are hard-coded in the [`control.xml`](https://github.com/yast/skelcd-control-leanos/blob/f4187e68b7662b3dece92c7c370a3c3b25c2b70f/control/control.leanos.xml#L130), that is not optimal as it does not allow to change the products easily and we need to keep the products (and their versions) in sync with the SCC manually. In the future the base products should be read directly from the registration server, that will keep the products in sync and even allow to change the set of products after the release.
 
