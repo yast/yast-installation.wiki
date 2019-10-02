@@ -134,7 +134,7 @@ Links to the online/offline media related classes and methods:
   - [Y2Packager::RepomdDownloader](https://github.com/yast/yast-packager/blob/4e24c8d6462cfed5c62f756012323b62f6bb4080/src/lib/y2packager/repomd_downloader.rb) - downloading the metadata
   - [Y2Packager::SolvablePool](https://github.com/yast/yast-packager/blob/4e24c8d6462cfed5c62f756012323b62f6bb4080/src/lib/y2packager/solvable_pool.rb) - loading and parsing the metadata
   - [Y2Packager::ProductFinder](https://github.com/yast/yast-packager/blob/4e24c8d6462cfed5c62f756012323b62f6bb4080/src/lib/y2packager/product_finder.rb) - evaluating the products
-  - Note: When scanning the repositories we skip the GPG signature checks to make it faster, but the selected product repositories are later added via libzypp with full checks so there is no security issue.
+  - *Note: When scanning the repositories we skip the GPG signature checks to make it faster, but the selected product repositories are later added via libzypp with full checks so there is no security issue.*
 - Reading the products from `control.xml`
   - [Y2Packager::ProductControlProduct](https://github.com/yast/yast-yast2/blob/695443472ec53068a85c24c4d7d7d46955d17662/library/packages/src/lib/y2packager/product_control_product.rb)
   - The [online product definitions](https://github.com/yast/skelcd-control-leanos/blob/f4187e68b7662b3dece92c7c370a3c3b25c2b70f/control/control.leanos.xml#L130)
