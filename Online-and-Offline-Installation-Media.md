@@ -29,12 +29,27 @@ The system must be first registered to have access to some repositories and pack
 ### Checking the Type of the Medium
 
 ```ruby
+# available since yast2-packager-4.2.25
 require "y2packager/medium_type"
 
 if Y2Packager::MediumType.online?
   # do something specific only on the online installation medium,
   # similarly there are `offline?` and `standard?` methods.
 end
+
+# when you need to handle all cases use Y2Packager::MediumType.type
+case Y2Packager::MediumType.type
+when :online
+  # code for the online medium
+when :offline
+  # code for the offline medium
+when :standard
+  # code for the standard medium
+else
+  # just in case we add a new 
+  log.error "Unknown installation medium type: #{Y2Packager::MediumType.type}"
+end
+
 ```
 
 ### The Installation Workflow
