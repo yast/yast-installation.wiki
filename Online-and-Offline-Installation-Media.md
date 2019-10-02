@@ -34,6 +34,8 @@ The system must be first registered to have access to some repositories and pack
 
 ### Checking the Type of the Medium
 
+Because there are some fundamental differences between the installation media sometimes we need to do an action only on some specific medium type.
+
 ```ruby
 # available since yast2-packager-4.2.25
 require "y2packager/medium_type"
@@ -55,10 +57,33 @@ else
   # just in case we add a new 
   log.error "Unknown installation medium type: #{Y2Packager::MediumType.type}"
 end
+```
 
+Note: the media type detection does not work properly in an installed system,
+if the code can be possibly executed outside the installation workflow then
+add the `Stage.initial` condition:
+
+```ruby
+if Stage.initial && Y2Packager::MediumType.online?
+  # do something
+end
 ```
 
 ### The Installation Workflow
+
+In some cases we need to change the order of the installer steps, run additional steps or skip some steps depending on the installation medium type. E.g. run registration on the online medium, but skip it on the offline medium.
+
+Snippet from the `control.xml` file:
+
+```xml
+
+```
+
+Snippet from the respective YaST client:
+
+```ruby
+# client code
+```
 
 ## Implementation Details
 
