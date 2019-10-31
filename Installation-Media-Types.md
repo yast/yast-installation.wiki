@@ -156,6 +156,7 @@ Links to the online/offline media related classes and methods:
 - Updated product selection in the welcome screen: https://github.com/yast/yast-installation/pull/815
 - Updated `control.xml` schema to allow specifying the base products: https://github.com/yast/yast-installation-control/pull/90, https://github.com/yast/yast-installation-control/pull/91
 - Added the base products, updated the workflow: https://github.com/yast/skelcd-control-leanos/pull/40
+- Upgrade related: https://github.com/yast/yast-registration/pull/454 https://github.com/yast/yast-yast2/pull/973 https://github.com/yast/yast-installation/pull/822 https://github.com/yast/skelcd-control-leanos/pull/46
 
 #### The Offline Medium Pull Requests
 
