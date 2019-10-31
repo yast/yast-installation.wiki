@@ -167,3 +167,4 @@ Links to the online/offline media related classes and methods:
 - Make products compatible: https://github.com/yast/yast-packager/pull/476
 - Adapt the installer for the offline medium: https://github.com/yast/yast-installation/pull/819
 - Do not add the empty repo from the root: https://github.com/yast/yast-packager/pull/477
+- autoyast support https://github.com/yast/yast-autoinstallation/pull/537
