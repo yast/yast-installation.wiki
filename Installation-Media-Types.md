@@ -26,6 +26,30 @@ The EULA (the product license) is read from a tarball archive from the media roo
 
 The system must be first registered to have access to some repositories and packages. This is quite unusual as normally YaST have access to the packages very early in the installation process. That required some changes in the code and postponing several steps which require an installation repository.
 
+#### The AutoYaST Support
+
+When using AutoYaST with the Online medium make sure the registration section is present in the XML installation profile, otherwise there will be no available package to install.
+
+Example:
+
+```xml
+<suse_register>
+<do_registration config:type="boolean">true</do_registration>
+    <email>me@example.com</email>
+    <install_updates config:type="boolean">true</install_updates>
+    <reg_code>my-secret-registration-code</reg_code>
+    <addons config:type="list">
+      <addon>
+        <name>sle-module-web-scripting</name>
+        <version>15.2</version>
+        <arch>x86_64</arch>
+        <release_type>nil</release_type>
+        <reg_code/>
+      </addon>
+    </addons>
+</suse_register>
+```
+
 ### :cd: The Offline Medium
 
 The offline medium contains the installation system (the very same as the online medium) and several repositories with base products and addons in separate subdirectories.
