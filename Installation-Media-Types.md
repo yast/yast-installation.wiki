@@ -44,6 +44,25 @@ The base products on the offline medium are stored in separate repositories (sub
 
 The base product repositories contain only the base product data (the `<product>-release` and `release-notes-<product>` RPM packages), the other packages needed for system installation are included in the modules. That means we should offer the available addons automatically to the users.
 
+#### The AutoYaST Support
+
+When using the AutoYaST installation with the offline medium make sure the XML profile contains at least the Basesystem module add-on, otherwise the installer cannot install even the minimal system.
+
+Example:
+
+```xml
+<add-on>
+  <add_on_products config:type="list">
+    <listentry>
+      <name>Basesystem</name>
+      <product>sle-module-basesystem</product>
+      <product_dir>/Module-Basesystem</product_dir>
+      <media_url>relurl://</media_url>
+    </listentry>
+  </add_on_products>
+</add-on>
+```
+
 ## The Code
 
 Here are some common code snippets and examples related to the online and offline installation media.
