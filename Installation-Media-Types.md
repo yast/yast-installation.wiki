@@ -156,7 +156,16 @@ Links to the online/offline media related classes and methods:
 - Updated product selection in the welcome screen: https://github.com/yast/yast-installation/pull/815
 - Updated `control.xml` schema to allow specifying the base products: https://github.com/yast/yast-installation-control/pull/90, https://github.com/yast/yast-installation-control/pull/91
 - Added the base products, updated the workflow: https://github.com/yast/skelcd-control-leanos/pull/40
+
+###### Upgrade
+
 - Upgrade related: https://github.com/yast/yast-registration/pull/454 https://github.com/yast/yast-yast2/pull/973 https://github.com/yast/yast-installation/pull/822 https://github.com/yast/skelcd-control-leanos/pull/46
+
+###### AutoYaST
+
+- `control.xml` update: https://github.com/yast/skelcd-control-leanos/pull/45
+- Run the registration step earlier so it can add the needed repositories from SCC (the DVD does not contain any repository): https://github.com/yast/yast-autoinstallation/pull/530
+- Adapt the `Write` function in registration: https://github.com/yast/yast-registration/pull/452 (unit test fix: https://github.com/yast/yast-registration/pull/453)
 
 #### The Offline Medium Pull Requests
 
@@ -167,4 +176,7 @@ Links to the online/offline media related classes and methods:
 - Make products compatible: https://github.com/yast/yast-packager/pull/476
 - Adapt the installer for the offline medium: https://github.com/yast/yast-installation/pull/819
 - Do not add the empty repo from the root: https://github.com/yast/yast-packager/pull/477
-- autoyast support https://github.com/yast/yast-autoinstallation/pull/537
+
+###### AutoYaST
+
+- Autoyast support https://github.com/yast/yast-autoinstallation/pull/537
