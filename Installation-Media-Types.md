@@ -1,14 +1,14 @@
-## :cd: The Online and Offline Installation Media :cd:
+## :cd: The Online and Offline Installation Media
 
 The SUSE Linux systems are distributed as ISO images, there are basically these media types:
 
 - **Standard** - the medium contains one big repository with all packages (the old SLE media or the current openSUSE media)
 - **Online** - the medium does not contain any repository at all, the repositories are added from a registration server after registering a base product
-- **Offline** - the medium contains several repositories with base products and several addons, each repository is in a separate subdirectory
+- **Offline** - the medium contains several repositories with base products and several addons, each repository is in a separate subdirectory. The base product repositories only contain the product packages, to have a working system at least the Basesystem module need to be added.
 
 ## Details
 
-### The Online Medium
+### :computer: The Online Medium
 
 The online medium is very small and contains only the files needed for booting the system (kernel + initrd) and starting the installer (the inst-sys images with the YaST installer and needed tools). There are no RPMs to install.
 
@@ -26,7 +26,7 @@ The EULA (the product license) is read from a tarball archive from the media roo
 
 The system must be first registered to have access to some repositories and packages. This is quite unusual as normally YaST have access to the packages very early in the installation process. That required some changes in the code and postponing several steps which require an installation repository.
 
-### The Offline Medium
+### :cd: The Offline Medium
 
 The offline medium contains the installation system (the very same as the online medium) and several repositories with base products and addons in separate subdirectories.
 
