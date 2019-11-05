@@ -191,6 +191,7 @@ Links to the online/offline media related classes and methods:
 
 #### The Online Medium Pull Requests
 
+###### Installation
 - Medium type detection: https://github.com/yast/yast-packager/pull/472
 - Tarball license support: https://github.com/yast/yast-yast2/pull/958 (https://github.com/yast/yast-yast2/pull/961)
 - Reading products from the `control.xml` file: https://github.com/yast/yast-yast2/pull/962, https://github.com/yast/yast-yast2/pull/963
@@ -212,6 +213,7 @@ Links to the online/offline media related classes and methods:
 
 #### The Offline Medium Pull Requests
 
+###### Installation
 - Skip the registration step on the offline medium (on online as well): https://github.com/yast/skelcd-control-SLES/pull/126
 - Fixed repository initialization: https://github.com/yast/skelcd-control-leanos/pull/42
 - Fixed product selector and license confirmation: https://github.com/yast/yast-packager/pull/475
