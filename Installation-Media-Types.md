@@ -211,6 +211,11 @@ Links to the online/offline media related classes and methods:
 - Run the registration step earlier so it can add the needed repositories from SCC (the DVD does not contain any repository): https://github.com/yast/yast-autoinstallation/pull/530
 - Adapt the `Write` function in registration: https://github.com/yast/yast-registration/pull/452 (unit test fix: https://github.com/yast/yast-registration/pull/453)
 
+###### AutoUpgrade
+
+- skip repo init https://github.com/yast/skelcd-control-leanos/pull/47
+- use proper registration target https://github.com/yast/yast-update/pull/136
+
 #### The Offline Medium Pull Requests
 
 ###### Installation
