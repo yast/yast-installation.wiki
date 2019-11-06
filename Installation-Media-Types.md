@@ -210,6 +210,7 @@ Links to the online/offline media related classes and methods:
 - `control.xml` update: https://github.com/yast/skelcd-control-leanos/pull/45
 - Run the registration step earlier so it can add the needed repositories from SCC (the DVD does not contain any repository): https://github.com/yast/yast-autoinstallation/pull/530
 - Adapt the `Write` function in registration: https://github.com/yast/yast-registration/pull/452 (unit test fix: https://github.com/yast/yast-registration/pull/453)
+- fix caching partial product https://github.com/yast/yast-autoinstallation/pull/539
 
 ###### AutoUpgrade
 
