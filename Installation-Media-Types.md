@@ -203,7 +203,10 @@ Links to the online/offline media related classes and methods:
 
 ###### Upgrade
 
-- Upgrade related: https://github.com/yast/yast-registration/pull/454 https://github.com/yast/yast-yast2/pull/973 https://github.com/yast/yast-installation/pull/822 https://github.com/yast/skelcd-control-leanos/pull/46
+- https://github.com/yast/yast-registration/pull/454
+- https://github.com/yast/yast-yast2/pull/973
+- https://github.com/yast/yast-installation/pull/822
+- https://github.com/yast/skelcd-control-leanos/pull/46
 
 ###### AutoYaST
 
@@ -227,6 +230,12 @@ Links to the online/offline media related classes and methods:
 - Make products compatible: https://github.com/yast/yast-packager/pull/476
 - Adapt the installer for the offline medium: https://github.com/yast/yast-installation/pull/819
 - Do not add the empty repo from the root: https://github.com/yast/yast-packager/pull/477
+
+###### Upgrade
+
+- Skip repository initialization: https://github.com/yast/yast-installation/pull/826
+- Read `register_target` from `control.xml`: https://github.com/yast/yast-update/pull/139
+- Initialize the packager and add the base product repository from the medium: https://github.com/yast/yast-registration/pull/458
 
 ###### AutoYaST
 
