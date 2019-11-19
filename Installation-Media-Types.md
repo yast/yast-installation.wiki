@@ -1,10 +1,10 @@
-## :cd: The Online and Offline Installation Media
+## :cd: The Online and Full Installation Media
 
 The SUSE Linux systems are distributed as ISO images, there are basically these media types:
 
 - **Standard** - the medium contains one big repository with all packages (the old SLE media or the current openSUSE media)
-- **Online** - the medium does not contain any repository at all, the repositories are added from a registration server after registering a base product
-- **Offline** - the medium contains several repositories with base products and several addons, each repository is in a separate subdirectory. The base product repositories only contain the product packages, to have a working system at least the Basesystem module need to be added.
+- **Online** - the medium does not contain any repository at all, the repositories are added from a registration server (SCC/SMT/RMT) after registering a base product
+- **Full** - the medium contains several repositories with base products and several addons, each repository is in a separate subdirectory. The base product repositories only contain the product packages, to have a working system at least the Basesystem module needs to be added.
 
 ## Details
 
@@ -50,27 +50,27 @@ Example:
 </suse_register>
 ```
 
-### :cd: The Offline Medium
+### :cd: The Full Medium
 
-The offline medium contains the installation system (the very same as the online medium) and several repositories with base products and addons in separate subdirectories.
+The full medium contains the installation system (the very same as the Online medium) and several repositories with base products and addons in separate subdirectories.
 
-#### The Base Products on the Offline Medium
+#### The Base Products on the Full Medium
 
 To find the base products on the medium we need to scan all repositories (subdirectories) and find which products are there. The medium can contain more than twenty repositories, it turned out that using libzypp for this is very slow. Therefore we use libsolv directly for parsing and evaluating the metadata in the repositories.
 
-#### The Offline Media EULA
+#### The Full Media EULA
 
 The EULA for the selected base product is read from the `<product>-release` RPM package from the product repository after adding it. (The license is stored in the `/usr/share/licenses/product/<product>` directory in the RPM, it is also available in the installed system.)
 
-#### The Specific Offline Media Features
+#### The Specific Full Media Features
 
-The base products on the offline medium are stored in separate repositories (subdirectories). That means we can add the respective repository only after the user selects a base product to install. The other base product repositories must not be added to the system because the product packages would cause conflicts.
+The base products on the Full medium are stored in separate repositories (subdirectories). That means we can add the respective repository only after the user selects a base product to install. The other base product repositories must not be added to the system because the product packages would cause conflicts.
 
-The base product repositories contain only the base product data (the `<product>-release` and `release-notes-<product>` RPM packages), the other packages needed for system installation are included in the modules. That means we should offer the available addons automatically to the users.
+The base product repositories contain only the base product data (the `<product>-release` and `release-notes-<product>` RPM packages), the other packages needed for system installation are included in the modules. That means you need to at least add the Basesystem Module otherwise there is nothing to install. And we should offer the available addons automatically to the users.
 
 #### The AutoYaST Support
 
-When using the AutoYaST installation with the offline medium make sure the XML profile contains at least the Basesystem module add-on, otherwise the installer cannot install even the minimal system.
+When using the AutoYaST installation with the Full medium make sure the XML profile contains at least the Basesystem module add-on, otherwise the installer cannot install even the minimal system.
 
 Example:
 
@@ -167,7 +167,7 @@ end
 
 ## The Implementation Details
 
-Links to the online/offline media related classes and methods:
+Links to the Online/Full media related classes and methods:
 
 - Detecting the medium type
   - [Y2Packager::MediumType.online?](https://github.com/yast/yast-packager/blob/4e24c8d6462cfed5c62f756012323b62f6bb4080/src/lib/y2packager/medium_type.rb#L40)
@@ -186,7 +186,7 @@ Links to the online/offline media related classes and methods:
 
 ### The Pull Requests
 
-:information_source: *For you reference here is the list of the pull requests which implemented the basic support for the online and offline media. The list might not be complete, there might be some more pull requests with later fixes or enhancements.*
+:information_source: *For you reference here is the list of the pull requests which implemented the basic support for the Online and Full media. The list might not be complete, there might be some more pull requests with later fixes or enhancements.*
 
 
 #### The Online Medium Pull Requests
