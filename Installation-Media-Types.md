@@ -89,7 +89,7 @@ Example:
 
 ## The Code
 
-Here are some common code snippets and examples related to the online and offline installation media.
+Here are some common code snippets and examples related to the Online and Full installation media.
 
 ### Checking the Type of the Medium
 
@@ -109,7 +109,7 @@ case Y2Packager::MediumType.type
 when :online
   # code for the online medium
 when :offline
-  # code for the offline medium
+  # code for the full medium
 when :standard
   # code for the standard medium
 else
@@ -130,7 +130,7 @@ end
 
 ### The Installation Workflow
 
-The `control.xml` file which drives the installation process is the same for both online and offline media. But in some cases we need to change the order of the installer steps, run additional steps or skip some steps depending on the installation medium type. E.g. run the registration on the online medium, but skip it on the offline medium.
+The `control.xml` file which drives the installation process is the same for both Online and Full media. But in some cases we need to change the order of the installer steps, run additional steps or skip some steps depending on the installation medium type. E.g. run the registration on the Online medium, but skip it on the Full medium.
 
 There is no generic support in the `WorkflowManager` module, each module needs to be specifically adapted.
 
@@ -220,15 +220,15 @@ Links to the Online/Full media related classes and methods:
 - skip repo init https://github.com/yast/skelcd-control-leanos/pull/47
 - use proper registration target https://github.com/yast/yast-update/pull/136
 
-#### The Offline Medium Pull Requests
+#### The Full Medium Pull Requests
 
 ###### Installation
-- Skip the registration step on the offline medium (on online as well): https://github.com/yast/skelcd-control-SLES/pull/126
+- Skip the registration step on the Full medium (on online as well): https://github.com/yast/skelcd-control-SLES/pull/126
 - Fixed repository initialization: https://github.com/yast/skelcd-control-leanos/pull/42
 - Fixed product selector and license confirmation: https://github.com/yast/yast-packager/pull/475
 - Automatically offer the addons from the medium: https://github.com/yast/yast-add-on/pull/86
 - Make products compatible: https://github.com/yast/yast-packager/pull/476
-- Adapt the installer for the offline medium: https://github.com/yast/yast-installation/pull/819
+- Adapt the installer for the Full medium: https://github.com/yast/yast-installation/pull/819
 - Do not add the empty repo from the root: https://github.com/yast/yast-packager/pull/477
 
 ###### Upgrade
