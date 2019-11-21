@@ -68,6 +68,11 @@ The base products on the Full medium are stored in separate repositories (subdir
 
 The base product repositories contain only the base product data (the `<product>-release` and `release-notes-<product>` RPM packages), the other packages needed for system installation are included in the modules. That means you need to at least add the Basesystem Module otherwise there is nothing to install. And we should offer the available addons automatically to the users.
 
+#### User Notes
+
+- When upgrading from SLE15 the installed modules are preselected when selecting the modules for upgrade.
+- When upgrading from older releases some modules might not be preselected (most likely the ones which have been renamed or merged with some other module), it might include even the required Basesystem module. These might need to be selected manually.
+
 #### The AutoYaST Support
 
 When using the AutoYaST installation with the Full medium make sure the XML profile contains at least the Basesystem module add-on, otherwise the installer cannot install even the minimal system.
@@ -236,7 +241,10 @@ Links to the Online/Full media related classes and methods:
 - Skip repository initialization: https://github.com/yast/yast-installation/pull/826
 - Read `register_target` from `control.xml`: https://github.com/yast/yast-update/pull/139
 - Initialize the packager and add the base product repository from the medium: https://github.com/yast/yast-registration/pull/458
+- Preselect the installed add-ons: https://github.com/yast/yast-packager/pull/487
+- Support product renames (e.g. upgrade from SLES11): https://github.com/yast/yast-registration/pull/459
 
 ###### AutoYaST
 
 - Autoyast support https://github.com/yast/yast-autoinstallation/pull/537
+
