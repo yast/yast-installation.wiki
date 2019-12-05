@@ -235,7 +235,7 @@ Links to the Online/Full media related classes and methods:
 - Make products compatible: https://github.com/yast/yast-packager/pull/476
 - Adapt the installer for the Full medium: https://github.com/yast/yast-installation/pull/819
 - Do not add the empty repo from the root: https://github.com/yast/yast-packager/pull/477
-- Enable registration on the Full medium: https://github.com/yast/skelcd-control-SLES/pull/128, https://github.com/yast/skelcd-control-SLED/pull/94
+- Enable registration on the Full medium: https://github.com/yast/skelcd-control-SLES/pull/128, https://github.com/yast/skelcd-control-SLED/pull/94, https://github.com/yast/skelcd-control-SLE_RT/pull/12, https://github.com/yast/skelcd-control-SLE_HPC/pull/22
 
 ###### Upgrade
 
