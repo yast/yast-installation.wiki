@@ -2,7 +2,7 @@
 
 The SUSE Linux systems are distributed as ISO images, there are basically these media types:
 
-- **Standard** - the medium contains one big repository with all packages (the old SLE media or the current openSUSE media)
+- **Standard** - the medium contains one big repository with all packages (the old SLE-12 and older media or the current openSUSE Leap/Tumbleweed media)
 - **Online** - the medium does not contain any repository at all, the repositories are added from a registration server (SCC/SMT/RMT) after registering a base product
 - **Full** - the medium contains several repositories with base products and several addons, each repository is in a separate subdirectory. The base product repositories only contain the product packages, to have a working system at least the Basesystem module needs to be added.
 
@@ -249,3 +249,7 @@ Links to the Online/Full media related classes and methods:
 
 - Autoyast support https://github.com/yast/yast-autoinstallation/pull/537
 
+#### The Generic Pull Requests
+
+- Updated the medium name to "Full": https://github.com/yast/skelcd-control-leanos/pull/49
+- Do not allow skipping registration: https://github.com/yast/yast-registration/pull/460, improved messages:  https://github.com/yast/yast-registration/pull/461
