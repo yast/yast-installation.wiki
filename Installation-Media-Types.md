@@ -1,6 +1,6 @@
 ## :cd: The Online and Full Installation Media
 
-The SUSE Linux systems are distributed as ISO images, there are basically these media types:
+The SUSE Linux systems are distributed as ISO images, there are basically these media types (for SLE15-SP2 or newer):
 
 - **Standard** - the medium contains one big repository with all packages (the old SLE-12 and older media or the current openSUSE Leap/Tumbleweed media)
 - **Online** - the medium does not contain any repository at all, the repositories are added from a registration server (SCC/SMT/RMT) after registering a base product
